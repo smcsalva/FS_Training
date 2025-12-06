@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import mylogo from "../assets/mycompanylogo.png";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,7 +9,11 @@ const Header = () => {
     <header className="w-full bg-white shadow-sm">
       <nav className="container mx-auto flex items-center justify-between px-4 py-3">
         {/* Logo */}
-        <div className="text-xl font-bold text-gray-900">MYBRAND</div>
+        <img
+          src={mylogo}
+          alt="companylogo"
+          className="text-xl font-bold text-gray-900 h-12 w-auto"
+        ></img>
 
         {/* Hamburger Icon (Mobile) */}
         <button
@@ -39,7 +44,7 @@ const Header = () => {
           <li>
             <Link
               to="/"
-              className="block px-4 py-2 text-gray-700 hover:text-blue-700"
+              className="block px-4 py-2 text-gray-700 hover:text-blue-700 font-bold"
             >
               Home
             </Link>
@@ -47,7 +52,7 @@ const Header = () => {
           <li>
             <Link
               to="/products"
-              className="block px-4 py-2 text-gray-700 hover:text-blue-700"
+              className="block px-4 py-2 text-gray-700 hover:text-blue-700 font-bold"
             >
               Products
             </Link>
@@ -55,20 +60,26 @@ const Header = () => {
           <li>
             <a
               href="#teams"
-              className="block px-4 py-2 text-gray-700 hover:text-blue-700"
+              className="block px-4 py-2 text-gray-700 hover:text-blue-700 font-bold"
             >
               Teams
             </a>
           </li>
 
           {/* Buttons (show inline on desktop, stacked on mobile) */}
-          <div className="flex flex-col md:flex-row md:space-x-3 mt-2 md:mt-0 px-4 md:px-0">
-            <button className="px-4 py-2 border border-blue-700 text-blue-700 rounded-md hover:bg-blue-50">
-              Log In
-            </button>
-            <button className="px-4 py-2 bg-blue-700 text-white rounded-md hover:bg-blue-800 mt-2 md:mt-0">
-              Sign Up
-            </button>
+          <div className="flex flex-col md:flex-row md:space-x-8 mt-2 md:mt-0 px-4 md:px-0">
+            <Link
+              to="/signup"
+              className="px-4 pt-1 pb-1 border border-blue-700 text-blue-700 rounded-md hover:bg-blue-50 font-bold"
+            >
+              Register
+            </Link>
+            <Link
+              to="/signin"
+              className="px-4 pt-1 pb-1 bg-blue-700 text-white rounded-md hover:bg-blue-800 mt-2 md:mt-0 font-bold"
+            >
+              Sign In
+            </Link>
           </div>
         </ul>
       </nav>
